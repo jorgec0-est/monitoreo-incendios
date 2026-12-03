@@ -13,7 +13,8 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("/fxml/login.fxml"));
-        Scene scene = new Scene(fxmlLoader.load());
+        Scene scene = new Scene(LoginDecorado.decorar(fxmlLoader.load()));
+        LoginDecorado.ponerIcono(stage);
         stage.setTitle("Sistema Bomberos - Login");
         stage.setScene(scene);
 
