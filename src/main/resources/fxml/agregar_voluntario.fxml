@@ -1,36 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.gestionemergencia.controller.AgregarVoluntarioController">
+<HBox maxHeight="-Infinity"
+      maxWidth="-Infinity"
+      minHeight="-Infinity"
+      minWidth="-Infinity"
+      prefHeight="1080.0"
+      prefWidth="1920.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.gestionemergencia.controller.AgregarVoluntarioController">
     <children>
-        <VBox prefHeight="800.0" prefWidth="322.0" />
-        <VBox alignment="TOP_CENTER" prefHeight="800.0" prefWidth="569.0" spacing="15.0">
+        <VBox prefHeight="800.0"
+              prefWidth="322.0">
             <children>
-                <Label text="Agregando nuevo voluntario" />
-                <Label prefHeight="18.0" prefWidth="553.0" text="Ingrese nombre" textAlignment="JUSTIFY" />
-                <TextField fx:id="txtNombre" />
-                <Label prefHeight="18.0" prefWidth="553.0" text="Ingrese apellido" textAlignment="JUSTIFY" />
-                <TextField fx:id="txtApellido" />
-                <Label prefHeight="18.0" prefWidth="553.0" text="Ingrese rut" textAlignment="JUSTIFY" />
-                <TextField fx:id="txtRut" />
-                <Label prefHeight="18.0" prefWidth="553.0" text="Ingrese numero" textAlignment="JUSTIFY" />
-                <TextField fx:id="txtNumero" />
-                <Label prefHeight="18.0" prefWidth="552.0" text="Ingresa email" />
-                <TextField fx:id="txtEmail" />
-                <Label prefHeight="18.0" prefWidth="555.0" text="Ingrese rol" />
-                <ComboBox fx:id="cmbRol" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Vacío" />
-            <HBox prefHeight="33.0" prefWidth="569.0">
-               <children>
-                  <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#guardarVoluntario" prefHeight="20.0" prefWidth="82.0" text="Guardar" />
-               </children>
-            </HBox>
-            <Label fx:id="lblAdvertencia" />
+                <VBox prefHeight="1085.0"
+                      prefWidth="288.0"
+                      spacing="10.0"
+                      style="-fx-background-color: #1E293B; -fx-border-color: #334155; -fx-border-width: 0 1 0 0;">
+                    <padding>
+                        <Insets bottom="24.0"
+                                left="16.0"
+                                right="16.0"
+                                top="24.0"/>
+                    </padding>
+                    <children>
+                        <Label style="-fx-text-fill: #F8FAFC; -fx-font-size: 16px; -fx-font-weight: bold;"
+                               text="BOMBEROS TEMUCO">
+                            <VBox.margin>
+                                <Insets bottom="20.0"
+                                        left="8.0"/>
+                            </VBox.margin>
+                        </Label>
+                        <Button fx:id="btnInicio"
+                                maxWidth="Infinity"
+                                onAction="#mostrarInicio"
+                                prefHeight="42.0"
+                                style="-fx-background-color: transparente; -fx-text-fill: #CBD5E1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 16; -fx-background-radius: 8; -fx-cursor: hand;"
+                                text="Resumen General"/>
+                        <Button fx:id="btnIncendios"
+                                maxWidth="Infinity"
+                                onAction="#mostrarIncendios"
+                                prefHeight="42.0"
+                                style="-fx-background-color: transparent; -fx-text-fill: #CBD5E1; -fx-font-size: 14px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 16; -fx-background-radius: 8; -fx-cursor: hand;"
+                                text="Emergencias / Incendios"/>
+                        <Button fx:id="btnVoluntarios"
+                                maxWidth="Infinity"
+                                onAction="#mostrarVoluntarios"
+                                prefHeight="42.0"
+                                style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 16; -fx-background-radius: 8; -fx-cursor: hand;"
+                                text="Voluntarios"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Button maxWidth="Infinity"
+                                onAction="#cerrarSesion"
+                                prefHeight="40.0"
+                                style="-fx-background-color: #334155; -fx-text-fill: #F8FAFC; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"
+                                text="Cerrar Sesión"/>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+        <VBox alignment="TOP_CENTER"
+              prefHeight="800.0"
+              prefWidth="644.0"
+              spacing="15.0">
+            <children>
+                <Label text="Agregando nuevo voluntario"/>
+                <Label prefHeight="18.0"
+                       prefWidth="553.0"
+                       text="Ingrese rut"
+                       textAlignment="JUSTIFY"/>
+                <TextField fx:id="txtRut"
+                           prefHeight="26.0"
+                           prefWidth="616.0"
+                           promptText="Escriba el rut"/>
+                <Label prefHeight="18.0"
+                       prefWidth="553.0"
+                       text="Ingrese nombre"
+                       textAlignment="JUSTIFY"/>
+                <TextField fx:id="txtNombre"
+                           promptText="Escriba el nombre"/>
+                <Label prefHeight="18.0"
+                       prefWidth="573.0"
+                       text="Ingresa el apellido"/>
+                <TextField fx:id="txtApellido"
+                           promptText="Escriba el apellido"/>
+                <Label prefHeight="18.0"
+                       prefWidth="553.0"
+                       text="Ingrese email"
+                       textAlignment="JUSTIFY"/>
+                <TextField fx:id="txtEmail"
+                           promptText="Escriba el email"/>
+                <Label prefHeight="18.0"
+                       prefWidth="553.0"
+                       text="Ingrese numero"
+                       textAlignment="JUSTIFY"/>
+                <TextField fx:id="txtNumero"
+                           prefHeight="26.0"
+                           prefWidth="526.0"
+                           promptText="Escriba el número"/>
+                <Label prefHeight="18.0"
+                       prefWidth="552.0"
+                       text="Ingresa un nombre de usuario"/>
+                <TextField fx:id="txtUsuario"
+                           promptText="Escriba el usuario"/>
+                <Label prefHeight="18.0"
+                       prefWidth="576.0"
+                       text="Ingrese la contraseña"/>
+                <PasswordField fx:id="txtPassword"
+                               promptText="Ingrese contraseña"/>
+                <Label prefHeight="18.0"
+                       prefWidth="583.0"
+                       text="Ingrese rol"/>
+                <ComboBox fx:id="cmbRol"
+                          maxHeight="1.7976931348623157E308"
+                          maxWidth="1.7976931348623157E308"
+                          prefWidth="150.0"
+                          promptText="Vacío"/>
+                <HBox prefHeight="33.0"
+                      prefWidth="569.0">
+                    <children>
+                        <Button fx:id="btnGuardar"
+                                mnemonicParsing="false"
+                                onAction="#guardarVoluntario"
+                                prefHeight="20.0"
+                                prefWidth="82.0"
+                                text="Guardar"/>
+                    </children>
+                </HBox>
+                <Label fx:id="lblAdvertencia"/>
             </children>
         </VBox>
     </children>

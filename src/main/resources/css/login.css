@@ -1,26 +1,102 @@
-.panel-login { -fx-background-color: #232939; -fx-padding: 40; }
-
-.panel-login .text-field, .panel-login .password-field {
-    -fx-background-radius: 8;
-    -fx-padding: 12;
-    -fx-pref-height: 44;
-    -fx-max-width: 340;
-    -fx-alignment: center;
+.login-root {
+    -fx-background-color:
+        #090a0e,
+        radial-gradient(center 50% 48%, radius 45%, rgba(255, 25, 55, 0.13) 0%, transparent 100%);
 }
-.panel-login .text-field:focused {
-    -fx-background-color: #e5383b, white;
-    -fx-background-insets: 0, 2;
-    -fx-prompt-text-fill: #999999;
+ 
+/* Tarjeta cuadrada del login */
+.login-card {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(22, 23, 31, 0.97) 0%, rgba(12, 13, 18, 0.98) 100%);
+    -fx-background-radius: 18;
+    -fx-border-color: rgba(255, 38, 63, 0.25);
+    -fx-border-radius: 18;
+    -fx-border-width: 1;
+    -fx-padding: 46 38 38 38;
+    -fx-effect: dropshadow(gaussian, rgba(255, 25, 55, 0.14), 28, 0.05, 0, 0);
 }
-.panel-login .button {
-    -fx-background-color: #c1121f;
+ 
+/* Cuando el usuario está escribiendo o tiene foco dentro de la tarjeta (JavaFX 19+) */
+.login-card:focus-within {
+    -fx-border-color: rgba(255, 38, 63, 0.72);
+    -fx-effect: dropshadow(gaussian, rgba(255, 25, 55, 0.30), 32, 0.08, 0, 0);
+}
+ 
+/* Pulso al hacer click en INGRESAR (lo activa LoginAnimaciones.click) */
+.login-card:pulso {
+    -fx-border-color: rgba(255, 38, 63, 0.95);
+    -fx-effect: dropshadow(gaussian, rgba(255, 25, 55, 0.60), 42, 0.20, 0, 0);
+}
+ 
+/* Logo con brillo */
+.login-logo {
+    -fx-effect: dropshadow(gaussian, rgba(255, 38, 63, 0.40), 14, 0.15, 0, 0);
+}
+ 
+.login-card:hover .login-logo {
+    -fx-translate-y: -3;
+    -fx-effect: dropshadow(gaussian, rgba(255, 38, 63, 0.65), 20, 0.25, 0, 0);
+}
+ 
+/* Campos de texto y contraseña */
+.login-field {
+    -fx-background-color: #0b0c11;
+    -fx-background-insets: 0;
     -fx-background-radius: 8;
+    -fx-border-color: #30313b;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: #f5f5f7;
+    -fx-prompt-text-fill: #777984;
+    -fx-highlight-fill: #ff263f;
+    -fx-highlight-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-padding: 0 15 0 15;
+}
+ 
+.login-field:hover {
+    -fx-border-color: #4a2a31;
+}
+ 
+.login-field:focused {
+    -fx-background-color: #101016;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #ff263f;
+    -fx-translate-y: -1;
+    -fx-effect: dropshadow(gaussian, rgba(255, 38, 63, 0.35), 14, 0.15, 0, 0);
+}
+ 
+/* Botón INGRESAR */
+.login-button {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #d9112d 0%, #ff2945 100%);
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #ff263f;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
     -fx-text-fill: white;
-    -fx-font-size: 15;
+    -fx-font-size: 13px;
     -fx-font-weight: bold;
-    -fx-pref-height: 44;
-    -fx-max-width: 340;
-    -fx-pref-width: 340;
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(255, 38, 63, 0.30), 14, 0.10, 0, 0);
 }
-.panel-login .button:hover { -fx-background-color: #e5383b; }
+ 
+.login-button:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #ee1a37 0%, #ff4a60 100%);
+    -fx-translate-y: -2;
+    -fx-effect: dropshadow(gaussian, rgba(255, 38, 63, 0.65), 26, 0.25, 0, 0);
+}
+ 
+.login-button:pressed {
+    -fx-translate-y: 0;
+    -fx-scale-x: 0.975;
+    -fx-scale-y: 0.975;
+    -fx-effect: dropshadow(gaussian, rgba(255, 38, 63, 0.85), 30, 0.30, 0, 0);
+}
+ 
+/* Mensaje de error */
+.login-error {
+    -fx-text-fill: #ff5265;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}

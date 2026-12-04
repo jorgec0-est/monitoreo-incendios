@@ -5,7 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-
+// DASHBOARD DE ADMIN
 public class DashboarAdmindController {
     @FXML
     private Button btnIncendios;
@@ -45,7 +45,7 @@ public class DashboarAdmindController {
 
     @FXML
     private void mostrarVoluntarios(ActionEvent event) {
-        Navegador.cambiarVista("/fxml/agregar_voluntario.fxml");
+        Navegador.cambiarVista("/fxml/voluntario.fxml");
         // Clase agregar voluntario
     }
 }

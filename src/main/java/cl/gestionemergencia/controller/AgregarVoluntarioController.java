@@ -1,58 +1,120 @@
 package cl.gestionemergencia.controller;
-
-import cl.gestionemergencia.model.Rol;
+import cl.gestionemergencia.dao.*;
+import cl.gestionemergencia.model.*;
+import cl.gestionemergencia.util.Navegador;
 import javafx.fxml.FXML;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
+import java.sql.SQLException;
+import java.time.LocalDate;
+
+// CLASE DE OPCION AGREGAR VOLUNTARIO
 public class AgregarVoluntarioController {
+
+
+    @FXML
+    private Button btnGuardar;
+    @FXML
+    private Button btnIncendios;
+    @FXML
+    private Button btnInicio;
+    @FXML
+    private Button btnVoluntarios;
+
+    @FXML
+    private ComboBox<Rol> cmbRol;
+    @FXML
+    private Label lblAdvertencia;
 
     @FXML
     private TextField txtApellido;
-
     @FXML
     private TextField txtEmail;
-
     @FXML
     private TextField txtNombre;
-
     @FXML
     private TextField txtNumero;
-
+    @FXML
+    private PasswordField txtPassword;
     @FXML
     private TextField txtRut;
     @FXML
-    private ComboBox<Rol> cmbRol;
+    private TextField txtUsuario;
 
     @FXML
-    private Label lblAdvertencia;
-    @FXML
     public void initialize() {
+        // Para los roles
         cmbRol.getItems().setAll(Rol.values());
+        cmbRol.setValue(Rol.VOLUNTARIO); //
     }
 
     @FXML
     public void guardarVoluntario(){
+        String rut = txtRut.getText().trim();
         String nombre = txtNombre.getText().trim();
         String apellido = txtApellido.getText().trim();
-        String rut = txtRut.getText().trim();
-        String numero = txtNumero.getText().trim();
+        String numero = txtNumero.getText();
         String email = txtEmail.getText().trim();
+        String username = txtUsuario.getText().trim();
+        String password= txtPassword.getText().trim();
+
+        Rol rolAsignado = cmbRol.getValue();
 
         lblAdvertencia.setText("");
         // En caso de mostrar un dato faltante, no se guarda
         if (nombre.isEmpty() || apellido.isEmpty() || rut.isEmpty() ||
-                numero.isEmpty()|| email.isEmpty()){
+                numero.isEmpty()|| email.isEmpty()||rolAsignado == null){
             lblAdvertencia.setStyle("-fx-text-fill: #EF4444; -fx-font-weight: bold;");
             lblAdvertencia.setText("Faltan datos faltantes");
             return;
         }
-        /*
-            Aquí se ingresa el constructor con los datos ingresados,
-            pero igual se requiere un if para el enum
-         */
-        lblAdvertencia.setStyle("-fx-text-fill: #22C55E; -fx-font-weight: bold;");
-        lblAdvertencia.setText("Bombero voluntario registrado");
+        UsuarioDAO usuarioDAO = new UsuarioDAO();
+        try {
+            if (rolAsignado == Rol.VOLUNTARIO) {
+                // CREANDO USUARIO VOLUNTARIO
+                LocalDate fecha = LocalDate.now();
+
+                Voluntario voluntario = new Voluntario(0, rut, nombre, apellido, email, numero, Rol.VOLUNTARIO,
+                        username, password, true, fecha, true, "Sin descripción");
+
+                if (usuarioDAO.insertar(voluntario)) {
+                    lblAdvertencia.setStyle("-fx-text-fill: #22C55E; -fx-font-weight: bold;");
+                    lblAdvertencia.setText("Bombero voluntario registrado");
+                }
+            } else if (rolAsignado == Rol.ADMIN) {
+
+                // CREANDO USUARIO ADMIN
+                Admin administrador = new Admin(0, rut, nombre, apellido, email, numero, Rol.ADMIN,
+                        username, password, true, "Administrador");
+
+                if (usuarioDAO.insertar(administrador)) {
+                    lblAdvertencia.setStyle("-fx-text-fill: #22C55E; -fx-font-weight: bold;");
+                    lblAdvertencia.setText("Usuario administrador registrado");
+                }
+            }
+        } catch (SQLException e) {
+            lblAdvertencia.setStyle("-fx-text-fill: #EF4444; -fx-font-weight: bold;");
+            lblAdvertencia.setText("Error al registrar usuario");
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    public void mostrarInicio() {
+
+    }
+
+    @FXML
+    public void mostrarIncendios() {
+
+    }
+
+    @FXML
+    public void mostrarVoluntarios() {
+
+    }
+
+    @FXML
+    public void cerrarSesion() {
+        Navegador.cambiarVista("/fxml/login.fxml");
     }
 }

@@ -56,6 +56,7 @@ public class LoginController {
                 // Crear un cambio de ruta
                 if (esAdmin) {
                     System.out.println("Ingresó al modo admin");
+                    // Cambio ruta
                     Navegador.cambiarVista("/fxml/dashboard_admin.fxml");
                 } else {
                     System.out.println("Ingreso al modo voluntario");

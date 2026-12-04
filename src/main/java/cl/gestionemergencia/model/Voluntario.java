@@ -7,11 +7,9 @@ public class Voluntario extends Usuario {
     public boolean disponibilidad;
     public String descripcion;
 
-
-    public Voluntario(int id, String username, String password, String nombre, String apellido, Rol rol, boolean activo, LocalDate fechaIngreso, boolean disponibilidad,
-                      String descripcion) {
-        super(id, username, password, nombre, apellido, rol, activo);
-
+    public Voluntario(int id, String rut, String nombre, String apellido, String email, String telefono, Rol rol,
+                      String username, String password, boolean activo, LocalDate fechaIngreso, boolean disponibilidad, String descripcion) {
+        super(id, rut, nombre, apellido, email, telefono, rol, username, password, activo);
         this.fechaIngreso = fechaIngreso;
         this.disponibilidad = disponibilidad;
         this.descripcion = descripcion;
@@ -40,4 +38,5 @@ public class Voluntario extends Usuario {
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
     }
+
 }

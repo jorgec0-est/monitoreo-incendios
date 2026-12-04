@@ -1,63 +1,54 @@
-
-CREATE DATABASE gestion_emergencias
+CREATE DATABASE gestion_emergencia
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
-USE gestion_emergencias;
+USE gestion_emergencia;
 
--- 1. TABLA USUARIO
-CREATE TABLE usuario (
-    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
-    nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
-    contrasena VARCHAR(255) NOT NULL,
-    nombre_completo VARCHAR(100) NOT NULL,
-    rol VARCHAR(30) NOT NULL,
-    estado BOOLEAN DEFAULT TRUE
-);
+-- =========================================
+-- TABLA PRINCIPAL: USUARIOS
+-- =========================================
 
--- 2. TABLA INCENDIO
-CREATE TABLE incendio (
-    id_incendio INT AUTO_INCREMENT PRIMARY KEY,
-    ubicacion VARCHAR(200) NOT NULL,
-    fecha_inicio DATETIME NOT NULL,
-    fecha_termino DATETIME NULL,
-    descripcion TEXT,
-    nivel_gravedad VARCHAR(30) NOT NULL,
-    estado VARCHAR(30) NOT NULL,
-    id_usuario INT,
-
-    FOREIGN KEY (id_usuario)
-        REFERENCES usuario(id_usuario)
-);
-
--- 3. TABLA VOLUNTARIO
-CREATE TABLE voluntario (
-    id_voluntario INT AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
     rut VARCHAR(12) NOT NULL UNIQUE,
-    nombres VARCHAR(100) NOT NULL,
-    apellidos VARCHAR(100) NOT NULL,
-    telefono VARCHAR(20),
-    correo VARCHAR(100),
-    direccion VARCHAR(200),
-    disponibilidad BOOLEAN DEFAULT TRUE,
-    especialidad VARCHAR(100)
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    telefono VARCHAR(20) NOT NULL,
+    rol ENUM('ADMIN', 'VOLUNTARIO') NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    activo BOOLEAN NOT NULL DEFAULT TRUE
 );
 
--- 4. TABLA PARTICIPACION
-CREATE TABLE participacion (
-    id_participacion INT AUTO_INCREMENT PRIMARY KEY,
-    id_incendio INT NOT NULL,
-    id_voluntario INT NOT NULL,
-    fecha_asignacion DATETIME NOT NULL,
-    fecha_retiro DATETIME NULL,
-    funcion VARCHAR(100),
-    estado VARCHAR(30) NOT NULL,
+-- =========================================
+-- TABLA: VOLUNTARIOS
+-- =========================================
 
-    FOREIGN KEY (id_incendio)
-        REFERENCES incendio(id_incendio),
+CREATE TABLE voluntarios (
+    id_usuario INT PRIMARY KEY,
+    fecha_ingreso DATE NOT NULL,
+    disponibilidad BOOLEAN NOT NULL DEFAULT TRUE,
+    descripcion TEXT,
 
-    FOREIGN KEY (id_voluntario)
-        REFERENCES voluntario(id_voluntario),
+    CONSTRAINT fk_voluntario_usuario
+        FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
 
-    UNIQUE (id_incendio, id_voluntario)
+-- =========================================
+-- TABLA: ADMINISTRADORES
+-- =========================================
+
+CREATE TABLE administradores (
+    id_usuario INT PRIMARY KEY,
+    cargo VARCHAR(100) NOT NULL,
+
+    CONSTRAINT fk_admin_usuario
+        FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
 );
