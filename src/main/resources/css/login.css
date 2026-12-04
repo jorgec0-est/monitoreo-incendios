@@ -1,0 +1,26 @@
+.panel-login { -fx-background-color: #232939; -fx-padding: 40; }
+
+.panel-login .text-field, .panel-login .password-field {
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+    -fx-pref-height: 44;
+    -fx-max-width: 340;
+    -fx-alignment: center;
+}
+.panel-login .text-field:focused {
+    -fx-background-color: #e5383b, white;
+    -fx-background-insets: 0, 2;
+    -fx-prompt-text-fill: #999999;
+}
+.panel-login .button {
+    -fx-background-color: #c1121f;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-size: 15;
+    -fx-font-weight: bold;
+    -fx-pref-height: 44;
+    -fx-max-width: 340;
+    -fx-pref-width: 340;
+    -fx-cursor: hand;
+}
+.panel-login .button:hover { -fx-background-color: #e5383b; }

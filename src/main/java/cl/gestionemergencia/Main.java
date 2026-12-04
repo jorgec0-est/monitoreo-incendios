@@ -1,4 +1,5 @@
 package cl.gestionemergencia;
+import cl.gestionemergencia.util.Navegador;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -20,5 +21,7 @@ public class Main extends Application {
         stage.setMaximized(true);
 
         stage.show();
+
+        Navegador.inicializar(stage);
     }
 }

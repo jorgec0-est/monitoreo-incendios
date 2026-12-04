@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.gestionemergencia.controller.AgregarVoluntarioController">
+    <children>
+        <VBox prefHeight="800.0" prefWidth="322.0" />
+        <VBox alignment="TOP_CENTER" prefHeight="800.0" prefWidth="569.0" spacing="15.0">
+            <children>
+                <Label text="Agregando nuevo voluntario" />
+                <Label prefHeight="18.0" prefWidth="553.0" text="Ingrese nombre" textAlignment="JUSTIFY" />
+                <TextField fx:id="txtNombre" />
+                <Label prefHeight="18.0" prefWidth="553.0" text="Ingrese apellido" textAlignment="JUSTIFY" />
+                <TextField fx:id="txtApellido" />
+                <Label prefHeight="18.0" prefWidth="553.0" text="Ingrese rut" textAlignment="JUSTIFY" />
+                <TextField fx:id="txtRut" />
+                <Label prefHeight="18.0" prefWidth="553.0" text="Ingrese numero" textAlignment="JUSTIFY" />
+                <TextField fx:id="txtNumero" />
+                <Label prefHeight="18.0" prefWidth="552.0" text="Ingresa email" />
+                <TextField fx:id="txtEmail" />
+                <Label prefHeight="18.0" prefWidth="555.0" text="Ingrese rol" />
+                <ComboBox fx:id="cmbRol" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Vacío" />
+            <HBox prefHeight="33.0" prefWidth="569.0">
+               <children>
+                  <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#guardarVoluntario" prefHeight="20.0" prefWidth="82.0" text="Guardar" />
+               </children>
+            </HBox>
+            <Label fx:id="lblAdvertencia" />
+            </children>
+        </VBox>
+    </children>
+</HBox>

@@ -5,7 +5,7 @@ public class Admin extends Usuario{
 
     public Admin(int id, String username, String password, String nombre, String apellido,
                  Rol rol, String compania, boolean activo, String cargo) {
-        super(id, username, password, nombre, apellido, rol, compania, activo);
+        super(id, username, password, nombre, apellido, rol, activo);
         this.cargo = cargo;
     }
 

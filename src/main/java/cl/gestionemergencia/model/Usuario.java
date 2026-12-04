@@ -8,21 +8,18 @@ public abstract class Usuario {
     // Login
     protected String username;
     protected String password;
-
     protected String nombre;
     protected String apellido;
     protected Rol rol;
-    protected String compania;
     protected boolean activo;
 
-    public Usuario(int id, String username, String password, String nombre, String apellido, Rol rol, String compania, boolean activo) {
+    public Usuario(int id, String username, String password, String nombre, String apellido, Rol rol, boolean activo) {
         this.id = id;
         this.username = username;
         this.password = password;
         this.nombre = nombre;
         this.apellido = apellido;
         this.rol = rol;
-        this.compania = compania;
         this.activo = activo;
     }
 
@@ -57,14 +54,6 @@ public abstract class Usuario {
 
     public void setPassword(String password) {
         this.password = password;
-    }
-
-    public String getCompania() {
-        return compania;
-    }
-
-    public void setCompania(String compania) {
-        this.compania = compania;
     }
 
     public boolean isActivo() {
