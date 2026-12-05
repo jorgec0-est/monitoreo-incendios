@@ -2,6 +2,7 @@ package cl.gestionemergencia.controller;
 import cl.gestionemergencia.dao.*;
 import cl.gestionemergencia.model.*;
 import cl.gestionemergencia.util.Navegador;
+import cl.gestionemergencia.util.ValidarRut;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
@@ -61,11 +62,24 @@ public class AgregarVoluntarioController {
         Rol rolAsignado = cmbRol.getValue();
 
         lblAdvertencia.setText("");
+        // Validamos que la contraseña tenga más de 8 caracteres
+        if (password.length() <= 8) {
+            // Mostramos el aviso en rojo
+            lblAdvertencia.setStyle("-fx-text-fill: #EF4444; -fx-font-weight: bold;");
+            lblAdvertencia.setText("La contraseña debe tener más de 8 caracteres");
+            return;
+        }
         // En caso de mostrar un dato faltante, no se guarda
         if (nombre.isEmpty() || apellido.isEmpty() || rut.isEmpty() ||
                 numero.isEmpty()|| email.isEmpty()||rolAsignado == null){
             lblAdvertencia.setStyle("-fx-text-fill: #EF4444; -fx-font-weight: bold;");
             lblAdvertencia.setText("Faltan datos faltantes");
+            return;
+        }
+        // Validamos que el RUT sea correcto usando la clase ValidarRut
+        if (!ValidarRut.esValido(rut)) {
+            lblAdvertencia.setStyle("-fx-text-fill: #EF4444; -fx-font-weight: bold;");
+            lblAdvertencia.setText("El RUT ingresado no es válido");
             return;
         }
         UsuarioDAO usuarioDAO = new UsuarioDAO();
